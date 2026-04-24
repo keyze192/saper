@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Сапёр — Классическая игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-panel">
+            <div class="top-bar">
+                <div class="controls">
+                    <select id="difficultySelect">
+                        <option value="easy">🍃 Лёгкий (10 мин)</option>
+                        <option value="medium" selected>⚙ Средний (40 мин)</option>
+                        <option value="hard">💀 Сложный (99 мин)</option>
+                        <option value="custom">🎛 Своё поле</option>
+                    </select>
+                    <button id="newGameBtn">🔄 Новая игра</button>
+                </div>
+                <div class="game-stats">
+                    <div class="stat">💣 <span id="mineCounter">0</span></div>
+                    <div class="stat">⏱️ <span id="timerDisplay">000</span></div>
+                    <div class="stat">🚩 <span id="flagCounter">0</span></div>
+                </div>
+            </div>
+
+            <div id="customPanel" class="custom-panel hidden">
+                <input type="number" id="customRows" placeholder="Строки" min="4" max="20" value="9">
+                <input type="number" id="customCols" placeholder="Столбцы" min="4" max="20" value="9">
+                <input type="number" id="customMines" placeholder="Мины" min="1" max="100" value="15">
+                <button id="applyCustomBtn">Применить поле</button>
+            </div>
+
+            <div id="board" class="board"></div>
+
+            <div id="gameMessage" class="game-message hidden"></div>
+        </div>
+        <div class="leaderboard-section">
+            <h3>🏆 ЗАЛ СЛАВЫ 🏆</h3>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-diff="easy">🍃 Лёгкий</button>
+                <button class="tab-btn" data-diff="medium">⚙ Средний</button>
+                <button class="tab-btn" data-diff="hard">💀 Сложный</button>
+                <button class="tab-btn" data-diff="custom">🎛 Своё поле</button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list">
+                <div class="leaderboard-item">⭐ Нет рекордов</div>
+            </div>
+            <button id="resetLeaderboardBtn" class="reset-leaderboard">🗑 Сбросить все рекорды</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
