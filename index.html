@@ -8,50 +8,78 @@
 </head>
 <body>
     <div class="game-container">
-        <div class="game-panel">
-            <div class="top-bar">
-                <div class="controls">
-                    <select id="difficultySelect">
-                        <option value="easy">🍃 Лёгкий (10 мин)</option>
-                        <option value="medium" selected>⚙ Средний (40 мин)</option>
-                        <option value="hard">💀 Сложный (99 мин)</option>
-                        <option value="custom">🎛 Своё поле</option>
-                    </select>
-                    <button id="newGameBtn">🔄 Новая игра</button>
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <div class="auth-header">
+                    <button class="auth-tab active" data-tab="login">Вход</button>
+                    <button class="auth-tab" data-tab="register">Регистрация</button>
                 </div>
-                <div class="game-stats">
-                    <div class="stat">💣 <span id="mineCounter">0</span></div>
-                    <div class="stat">⏱️ <span id="timerDisplay">000</span></div>
-                    <div class="stat">🚩 <span id="flagCounter">0</span></div>
+                <div id="loginPanel" class="auth-panel active">
+                    <input type="text" id="loginUser" placeholder="Логин" class="auth-input">
+                    <input type="password" id="loginPass" placeholder="Пароль" class="auth-input">
+                    <button id="loginBtn" class="auth-submit">Войти</button>
+                    <div id="loginError" class="auth-error hidden"></div>
+                </div>
+                <div id="registerPanel" class="auth-panel">
+                    <input type="text" id="regUser" placeholder="Логин" class="auth-input">
+                    <input type="password" id="regPass" placeholder="Пароль" class="auth-input">
+                    <input type="password" id="regPassConfirm" placeholder="Подтвердите пароль" class="auth-input">
+                    <button id="registerBtn" class="auth-submit">Зарегистрироваться</button>
+                    <div id="regError" class="auth-error hidden"></div>
                 </div>
             </div>
-
-            <div id="customPanel" class="custom-panel hidden">
-                <input type="number" id="customRows" placeholder="Строки" min="4" max="20" value="9">
-                <input type="number" id="customCols" placeholder="Столбцы" min="4" max="20" value="9">
-                <input type="number" id="customMines" placeholder="Мины" min="1" max="100" value="15">
-                <button id="applyCustomBtn">Применить поле</button>
-            </div>
-
-            <div id="board" class="board"></div>
-
-            <div id="gameMessage" class="game-message hidden"></div>
         </div>
-        <div class="leaderboard-section">
-            <h3>🏆 ЗАЛ СЛАВЫ 🏆</h3>
-            <div class="leaderboard-tabs">
-                <button class="tab-btn active" data-diff="easy">🍃 Лёгкий</button>
-                <button class="tab-btn" data-diff="medium">⚙ Средний</button>
-                <button class="tab-btn" data-diff="hard">💀 Сложный</button>
-                <button class="tab-btn" data-diff="custom">🎛 Своё поле</button>
+
+        <div id="gameContent" class="game-content hidden">
+            <div class="user-info">
+                <span id="currentUser">👤 </span>
+                <button id="logoutBtn" class="logout-btn">🚪 Выйти</button>
             </div>
-            <div id="leaderboardList" class="leaderboard-list">
-                <div class="leaderboard-item">⭐ Нет рекордов</div>
+            <div class="game-panel">
+                <div class="top-bar">
+                    <div class="controls">
+                        <select id="difficultySelect">
+                            <option value="easy">🍃 Лёгкий (10 мин)</option>
+                            <option value="medium" selected>⚙ Средний (40 мин)</option>
+                            <option value="hard">💀 Сложный (99 мин)</option>
+                            <option value="custom">🎛 Своё поле</option>
+                        </select>
+                        <button id="newGameBtn">🔄 Новая игра</button>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat">💣 <span id="mineCounter">0</span></div>
+                        <div class="stat">⏱️ <span id="timerDisplay">000</span></div>
+                        <div class="stat">🚩 <span id="flagCounter">0</span></div>
+                    </div>
+                </div>
+
+                <div id="customPanel" class="custom-panel hidden">
+                    <input type="number" id="customRows" placeholder="Строки" min="4" max="20" value="9">
+                    <input type="number" id="customCols" placeholder="Столбцы" min="4" max="20" value="9">
+                    <input type="number" id="customMines" placeholder="Мины" min="1" max="100" value="15">
+                    <button id="applyCustomBtn">Применить поле</button>
+                </div>
+
+                <div id="board" class="board"></div>
+
+                <div id="gameMessage" class="game-message hidden"></div>
             </div>
-            <button id="resetLeaderboardBtn" class="reset-leaderboard">🗑 Сбросить все рекорды</button>
+            <div class="leaderboard-section">
+                <h3>🏆 ЗАЛ СЛАВЫ 🏆</h3>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-diff="easy">🍃 Лёгкий</button>
+                    <button class="tab-btn" data-diff="medium">⚙ Средний</button>
+                    <button class="tab-btn" data-diff="hard">💀 Сложный</button>
+                    <button class="tab-btn" data-diff="custom">🎛 Своё поле</button>
+                </div>
+                <div id="leaderboardList" class="leaderboard-list">
+                    <div class="leaderboard-item">⭐ Нет рекордов</div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="script.js"></script>
+    <script src="auth.js"></script>
 </body>
 </html>
